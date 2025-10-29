@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<h2 class="text-xl font-semibold mb-4">📋 All Users</h2>
+
+<table class="min-w-full bg-white border border-gray-200 shadow-md rounded-lg">
+  <thead class="bg-blue-100">
+    <tr>
+      <th class="py-2 px-4 border">#</th>
+      <th class="py-2 px-4 border">First Name</th>
+      <th class="py-2 px-4 border">Last Name</th>
+      <th class="py-2 px-4 border">Email</th>
+      <th class="py-2 px-4 border">Phone</th>
+      <th class="py-2 px-4 border">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% contacts.forEach((contact, index) => { %>
+    <tr class="hover:bg-gray-50 even:bg-gray-100">
+      <td class="py-2 px-4 border text-center"><%= index + 1 %></td>
+      <td class="py-2 px-4 border"><%= contact.first_name %></td>
+      <td class="py-2 px-4 border"><%= contact.last_name %></td>
+      <td class="py-2 px-4 border"><%= contact.email %></td>
+      <td class="py-2 px-4 border"><%= contact.phone %></td>
+      <td class="py-2 px-4 border text-center space-x-3">
+        <a href="/show-contact/<%= contact._id %>" title="View">👁️</a>
+        <a href="/update-contact/<%= contact._id %>" title="Edit">✏️</a>
+        <a href="/delete-contact/<%= contact._id %>" title="Delete">🗑️</a>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<div class="flex justify-center mt-6 space-x-2">
+  <% if (page > 1) { %>
+    <a href="/?page=<%= page - 1 %>" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Previous</a>
+  <% } %>
+
+  <span class="px-3 py-1 bg-blue-100 rounded">Page <%= page %> of <%= totalPages %></span>
+
+  <% if (page < totalPages) { %>
+    <a href="/?page=<%= page + 1 %>" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Next</a>
+  <% } %>
+</div>
+
+
+<%- include('partials/footer') %>

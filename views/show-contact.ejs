@@ -1,0 +1,13 @@
+<%- include('partials/header', { title: 'View User' }) %>
+
+<h2 class="text-xl font-semibold mb-4">👁️ User Details</h2>
+
+<div class="bg-white shadow-md rounded-lg p-6 max-w-md mx-auto">
+  <p><strong>First Name:</strong> <%= contact.first_name  %></p>
+  <p><strong>Last Name:</strong> <%= contact.last_name  %></p>
+  <p><strong>Email:</strong><%= contact.email  %></p>
+  <p><strong>Phone:</strong> <%= contact.phone  %></p>
+  <a href="/" class="inline-block mt-4 text-blue-600 hover:underline">← Back to Home</a>
+</div>
+
+<%- include('partials/footer') %>
